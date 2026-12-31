@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For My Love, Xakku — Happy New Year 2027 ❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #080207;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+      user-select: none;
+    }
+    .font-serif-warm { font-family: 'Cormorant Garamond', serif; }
+
+    .aurora {
+      position: fixed;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 25% 25%, rgba(255, 77, 121, 0.24), transparent 45%),
+        radial-gradient(circle at 75% 70%, rgba(255, 195, 113, 0.16), transparent 45%),
+        radial-gradient(circle at 60% 20%, rgba(160, 32, 96, 0.22), transparent 48%);
+      filter: blur(45px);
+      animation: auroraMove 14s ease-in-out infinite alternate;
+      z-index: 0;
+      pointer-events: none;
+    }
+    @keyframes auroraMove {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-4%, 3%) scale(1.08); }
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95) translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1) translateY(0);
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 185, 200, 0.24);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .glow-rose {
+      text-shadow: 0 0 28px rgba(255, 117, 143, 0.65), 0 0 56px rgba(255, 209, 102, 0.32);
+    }
+
+    .btn-luxe {
+      background: linear-gradient(135deg, #ff5d8f 0%, #ff99ac 50%, #ffd166 100%);
+      background-size: 200% auto;
+      color: #2a0615;
+      font-weight: 700;
+      box-shadow: 0 12px 32px rgba(255, 93, 143, 0.4);
+      transition: transform 0.18s ease, background-position 0.5s ease, opacity 0.3s ease;
+    }
+    .btn-luxe:active { transform: scale(0.95); background-position: right center; }
+
+    .heartbeat { animation: beat 1.8s ease-in-out infinite; }
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.12); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.08); }
+    }
+
+    .shake { animation: shakeAnim 0.4s ease; }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .hold-wrap { position: relative; width: 140px; height: 140px; margin: 0 auto; }
+    .hold-ring { transform: rotate(-90deg); }
+    .hold-btn {
+      position: absolute;
+      inset: 15px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, rgba(255,93,143,0.24), rgba(255,209,102,0.16));
+      border: 1px solid rgba(255, 185, 200, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .hold-btn.pressing { transform: scale(0.92); box-shadow: 0 0 35px rgba(255, 93, 143, 0.65); }
+
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.05em;
+      background: #ffd166;
+      margin-left: 2px;
+      vertical-align: -2px;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .letter-scroll {
+      max-height: 46dvh;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .letter-scroll::-webkit-scrollbar { display: none; }
+
+    .wish-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      transition: all 0.5s ease;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .wish-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <div class="aurora"></div>
+
+  <!-- Upload your song as song.mp3 (all lowercase) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Music Toggle -->
+  <button onclick="toggleMusic(event)" class="fixed top-4 right-4 z-50 glass px-3.5 py-1.5 rounded-full text-xs flex items-center gap-1.5 text-pink-100">
+    <span id="musicIcon">🔇</span><span id="musicText">Music</span>
+  </button>
+
+  <!-- Progress Pill -->
+  <div id="progressPill" class="fixed top-4 left-4 z-50 glass px-3 py-1.5 rounded-full text-[10px] tracking-widest uppercase text-amber-200">
+    1 / 12
+  </div>
+
+  <!-- Wish Toast -->
+  <div id="wishToast" class="wish-toast glass px-4 py-2 rounded-full text-xs text-amber-200 whitespace-nowrap">
+    ✨ Wish locked into 2027, Xakku!
+  </div>
+
+  <!-- STAGE 1: Intro -->
+  <div id="stage1" class="stage active">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <div class="text-5xl mb-4 heartbeat">🌹</div>
+      <p class="text-[10px] uppercase tracking-[0.34em] text-amber-200/90 font-semibold mb-2">Security Clearance Required</p>
+      <h1 class="font-serif-warm text-5xl font-bold glow-rose leading-tight mb-3">My Love, Xakku</h1>
+      <p class="text-sm text-pink-100/80 leading-relaxed mb-7">
+        This is a 12-stage New Year 2027 adventure. Warning: contains heavy trolling, riddles, a mini-game, and way too much love.
+      </p>
+      <button onclick="startExperience()" class="btn-luxe w-full py-3.5 rounded-2xl text-sm tracking-wide">
+        Start The Journey 😌❤️
+      </button>
+    </div>
+  </div>
+
+  <!-- STAGE 2: TROLL QUESTION 1 (Runaway NO) -->
+  <div id="stage2" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full relative overflow-hidden" style="min-height: 315px;">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-amber-200 mb-2">Stage 2 • Honesty Check</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-2">Do you admit I'm your favorite person? 😏</h2>
+      <p id="trollMsg" class="text-xs text-pink-200/80 mb-8">Try pressing No... I dare you.</p>
+      <div class="flex flex-col gap-3 items-center relative">
+        <button onclick="goToStage(3)" class="btn-luxe w-full py-3 rounded-2xl text-sm z-10">
+          Yes, obviously! ❤️
+        </button>
+        <button id="runawayBtn" onmouseover="moveBtn()" ontouchstart="moveBtn(event)" onclick="moveBtn(event)"
+          class="glass px-6 py-2.5 rounded-2xl text-xs text-pink-100 transition-all duration-150">
+          No 😒
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: FAKE SYSTEM ERROR TROLL -->
+  <div id="stage3" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full border-red-400/30">
+      <div class="text-4xl mb-3">⚠️</div>
+      <p class="text-[10px] uppercase tracking-[0.28em] text-red-300 font-semibold mb-2">Error 404: Too Cute Detected</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-3">System Overheated!</h2>
+      <p class="text-xs text-pink-100/80 leading-relaxed mb-6">
+        Our servers crashed because Xakku is literally too pretty for this website. Please tap below to bribe the developer with a smile.
+      </p>
+      <button onclick="goToStage(4)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm">
+        Fine, Here's My Smile 😊
+      </button>
+    </div>
+  </div>
+
+  <!-- STAGE 4: RIDDLE 1 -->
+  <div id="stage4" class="stage">
+    <div id="riddleBox1" class="glass rounded-[30px] p-7 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-amber-200 mb-1">Stage 4 • Riddle #1</p>
+      <h2 class="font-serif-warm text-3xl italic mb-3">Unlock The Gate</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-5">
+        "I have no wings, yet I fly when I see you. I have no lock, yet only you hold the key. What am I?"
+      </p>
+      <div class="space-y-2.5">
+        <button onclick="wrongAnswer('riddleBox1', 'r1Msg', 'Nahhh not a mosquito 😂 try again!')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10">A mosquito 🦟</button>
+        <button onclick="wrongAnswer('riddleBox1', 'r1Msg', 'Close, but nope—think more romantic 😌')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10">Your Wi-Fi password 📶</button>
+        <button onclick="goToStage(5)" class="w-full py-3 rounded-xl bg-pink-400/20 border border-pink-300/40 text-xs text-amber-100 font-semibold hover:bg-pink-400/30">My Heart ❤️</button>
+      </div>
+      <p id="r1Msg" class="text-[11px] text-amber-200 mt-4 h-4"></p>
+    </div>
+  </div>
+
+  <!-- STAGE 5: RIDDLE 2 (Playful Troll) -->
+  <div id="stage5" class="stage">
+    <div id="riddleBox2" class="glass rounded-[30px] p-7 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-pink-300 mb-1">Stage 5 • Riddle #2</p>
+      <h2 class="font-serif-warm text-3xl italic mb-3">Be Very Honest</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-5">
+        "What gets cuter when she's mad, always wins every argument, and is literally my whole 2027?"
+      </p>
+      <div class="space-y-2.5">
+        <button onclick="wrongAnswer('riddleBox2', 'r2Msg', 'Bro... a potato? Really? 😭')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10">A sleepy potato 🥔</button>
+        <button onclick="goToStage(6)" class="w-full py-3 rounded-xl bg-pink-400/20 border border-pink-300/40 text-xs text-amber-100 font-semibold hover:bg-pink-400/30">Xakku (obviously) ✨</button>
+        <button onclick="wrongAnswer('riddleBox2', 'r2Msg', 'Close, but she is not a cat... mostly 😂')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10">An angry cat 🐱</button>
+      </div>
+      <p id="r2Msg" class="text-[11px] text-amber-200 mt-4 h-4"></p>
+    </div>
+  </div>
+
+  <!-- STAGE 6: RIDDLE 3 (Brain Teaser) -->
+  <div id="stage6" class="stage">
+    <div id="riddleBox3" class="glass rounded-[30px] p-7 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-amber-200 mb-1">Stage 6 • Riddle #3</p>
+      <h2 class="font-serif-warm text-3xl italic mb-3">One Last Brain Test</h2>
+      <p class="text-sm text-pink-50/90 leading-relaxed mb-5">
+        "The more of it there is, the less you see—unless we're stargazing together. What is it?"
+      </p>
+      <div class="space-y-2.5">
+        <button onclick="goToStage(7)" class="w-full py-3 rounded-xl bg-pink-400/20 border border-pink-300/40 text-xs text-amber-100 font-semibold hover:bg-pink-400/30">Darkness (night sky) 🌌</button>
+        <button onclick="wrongAnswer('riddleBox3', 'r3Msg', 'Not homework—though I do ignore that too 😂')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10">Homework 📚</button>
+        <button onclick="wrongAnswer('riddleBox3', 'r3Msg', 'Nope! Think of midnight skies ✨')" class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10">Drama 🍿</button>
+      </div>
+      <p id="r3Msg" class="text-[11px] text-amber-200 mt-4 h-4"></p>
+    </div>
+  </div>
+
+  <!-- STAGE 7: LOVE METER QUIZ (Who loves more?) -->
+  <div id="stage7" class="stage">
+    <div class="glass rounded-[30px] p-7 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-pink-300 mb-1">Stage 7 • Quick Debate</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-3">Who loves who more?</h2>
+      <p id="debateMsg" class="text-xs text-amber-200 mb-6">Pick the legally correct answer.</p>
+      <div class="space-y-2.5">
+        <button onclick="document.getElementById('debateMsg').textContent = 'Nice try! Objection overruled—I love you way more 😌❤️';"
+          class="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-xs hover:bg-white/10">I love you more (Xakku)</button>
+        <button onclick="goToStage(8)" class="btn-luxe w-full py-3.5 rounded-xl text-sm">
+          Okay fine, YOU love me more ❤️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 8: MINI-GAME (Tap Heart 10 Times to Charge 2027) -->
+  <div id="stage8" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-amber-200 mb-1">Stage 8 • Mini-Game</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-2">Charge Our 2027!</h2>
+      <p class="text-xs text-pink-100/80 mb-5">Tap the heart 10 times to fill the love battery.</p>
+      <div class="w-full h-3 rounded-full bg-white/10 overflow-hidden mb-6">
+        <div id="chargeBar" class="h-full bg-gradient-to-r from-pink-500 to-amber-300 transition-all duration-200" style="width: 0%"></div>
+      </div>
+      <button onclick="tapCharge(event)" class="text-6xl transition-transform active:scale-75 heartbeat">💖</button>
+      <p id="chargeCount" class="text-xs text-amber-200 mt-4 font-semibold">0 / 10 taps</p>
+    </div>
+  </div>
+
+  <!-- STAGE 9: Hold-to-Unlock Heart -->
+  <div id="stage9" class="stage">
+    <div class="glass rounded-[30px] p-8 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.28em] text-pink-300/90 mb-2">Okay, Jokes Aside...</p>
+      <h2 class="font-serif-warm text-3xl font-semibold mb-2">Hold My Heart</h2>
+      <p id="holdStatus" class="text-xs text-pink-100/75 mb-7">Press and hold for 2 seconds to unlock my real feelings...</p>
+      <div class="hold-wrap mb-3">
+        <svg class="hold-ring" width="140" height="140">
+          <circle cx="70" cy="70" r="62" stroke="rgba(255,255,255,0.12)" stroke-width="6" fill="none" />
+          <circle id="progressCircle" cx="70" cy="70" r="62" stroke="url(#grad)" stroke-width="6" fill="none"
+            stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56" />
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ff5d8f" />
+              <stop offset="100%" stop-color="#ffd166" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <div id="holdBtn" class="hold-btn"
+          onmousedown="startHold()" onmouseup="endHold()" onmouseleave="endHold()"
+          ontouchstart="startHold(event)" ontouchend="endHold(event)" ontouchcancel="endHold(event)">
+          <span class="text-3xl heartbeat">❤️</span>
+          <span class="text-[10px] uppercase tracking-widest text-amber-200 mt-1">Hold</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 10: 4 Sealed Love Envelopes -->
+  <div id="stage10" class="stage">
+    <div class="glass rounded-[30px] p-6 max-w-sm w-full">
+      <p class="text-[10px] uppercase tracking-[0.26em] text-amber-200 mb-1">Tap To Break Each Seal</p>
+      <h2 class="font-serif-warm text-3xl italic font-semibold mb-4">4 Promises For 2027</h2>
+      <div class="space-y-2.5 text-left mb-5">
+        <button onclick="openPromise(this, 'Even when life gets loud or busy in 2027, I promise to always make time for you and protect your peace.')"
+          class="w-full p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition flex items-center justify-between text-xs">
+          <span>💌 Sealed Promise I</span>
+          <span class="text-amber-200">Open</span>
+        </button>
+        <button onclick="openPromise(this, 'I promise to listen without judgment, hold you when you are tired, and annoy you just enough to make you laugh every day.')"
+          class="w-full p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition flex items-center justify-between text-xs">
+          <span>💌 Sealed Promise II</span>
+          <span class="text-amber-200">Open</span>
+        </button>
+        <button onclick="openPromise(this, 'I promise to be your biggest supporter when you doubt yourself and remind you how rare and precious you are.')"
+          class="w-full p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition flex items-center justify-between text-xs">
+          <span>💌 Sealed Promise III</span>
+          <span class="text-amber-200">Open</span>
+        </button>
+        <button onclick="openPromise(this, 'No matter how many years pass, I will keep choosing you—again and again—as my favorite person, Xakku.')"
+          class="w-full p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition flex items-center justify-between text-xs">
+          <span>💌 Sealed Promise IV</span>
+          <span class="text-amber-200">Open</span>
+        </button>
+      </div>
+      <button id="toLetterBtn" onclick="goToStage(11)" class="btn-luxe w-full py-3.5 rounded-2xl text-xs opacity-40 pointer-events-none">
+        Open All 4 Seals To Read My Letter ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- STAGE 11: Extra-Long Emotional Typewriter Love Letter -->
+  <div id="stage11" class="stage">
+    <div class="glass rounded-[30px] p-6 max-w-sm w-full border-amber-200/30">
+      <p class="text-[10px] uppercase tracking-[0.28em] text-amber-200 mb-1">Written Straight From My Heart</p>
+      <h2 class="font-serif-warm text-3xl italic glow-rose mb-3">My Dearest Xakku,</h2>
+      <div id="letterBox" class="letter-scroll text-left bg-black/25 border border-white/10 rounded-2xl p-4 mb-4">
+        <p id="letterText" class="text-[13px] leading-7 text-pink-50/95 font-normal"></p>
+      </div>
+      <button id="toFinaleBtn" onclick="goToStage(12)" class="btn-luxe w-full py-3.5 rounded-2xl text-sm opacity-40 pointer-events-none">
+        Light Up Our 2027 🎆
+      </button>
+    </div>
+  </div>
+
+  <!-- STAGE 12: Grand Finale + Shooting Star Wish -->
+  <div id="stage12" class="stage">
+    <div class="glass rounded-[32px] p-8 max-w-sm w-full border-amber-200/40">
+      <div class="text-4xl mb-1">🎆</div>
+      <p class="text-[10px] uppercase tracking-[0.32em] text-amber-200 font-semibold mb-1">Happy New Year</p>
+      <h1 class="font-serif-warm text-6xl font-bold glow-rose leading-none mb-2">2027</h1>
+      <h2 class="font-serif-warm text-2xl italic text-pink-200 mb-4">My Love, Xakku ❤️</h2>
+      <p class="text-xs text-pink-100/85 leading-relaxed mb-6">
+        You survived every troll, error, riddle, and mini-game—and now you get the best part: a whole new year of us.
+      </p>
+      <div class="text-xs text-amber-200/90 italic mb-6">Always & forever yours ❤️</div>
+      <div class="flex gap-2 mb-2.5">
+        <button onclick="makeWish()" class="btn-luxe flex-1 py-3 rounded-xl text-xs">
+          Make A Wish 🌠
+        </button>
+        <button onclick="launchFirework(); launchFirework();" class="glass px-4 py-3 rounded-xl text-xs text-amber-100">
+          Fireworks 🎇
+        </button>
+      </div>
+      <button onclick="resetAll()" class="text-[11px] text-pink-200/70 underline underline-offset-4">
+        Replay all 12 stages
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    const musicIcon = document.getElementById('musicIcon');
+    const musicText = document.getElementById('musicText');
+    let isPlaying = false;
+
+    function toggleMusic(e) {
+      if (e) e.stopPropagation();
+      if (isPlaying) {
+        bgMusic.pause();
+        musicIcon.textContent = '🔇';
+        musicText.textContent = 'Muted';
+      } else {
+        bgMusic.play().catch(() => {});
+        musicIcon.textContent = '🎵';
+        musicText.textContent = 'Playing';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    function startExperience() {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicIcon.textContent = '🎵';
+        musicText.textContent = 'Playing';
+      }).catch(() => {});
+      goToStage(2);
+    }
+
+    function goToStage(n) {
+      document.querySelectorAll('.stage').forEach(s => s.classList.remove('active'));
+      document.getElementById('stage' + n).classList.add('active');
+      document.getElementById('progressPill').textContent = n + ' / 12';
+      if (n === 11) startTypewriter();
+      if (n === 12) {
+        autoFireworks = true;
+        launchFirework();
+        setTimeout(launchFirework, 450);
+      } else {
+        autoFireworks = false;
+      }
+    }
+
+    // Troll runaway button
+    let trollCount = 0;
+    const trollReplies = [
+      "Nice try 😏",
+      "Too slow, Xakku!",
+      "That button is broken, press YES 😂",
+      "Stop lying to yourself 😂❤️",
+      "Okay I'm literally not letting you press No."
+    ];
+    function moveBtn(e) {
+      if (e) e.preventDefault();
+      const btn = document.getElementById('runawayBtn');
+      const rx = (Math.random() - 0.5) * 180;
+      const ry = (Math.random() - 0.5) * 90;
+      btn.style.transform = `translate(${rx}px, ${ry}px)`;
+      document.getElementById('trollMsg').textContent = trollReplies[trollCount % trollReplies.length];
+      trollCount++;
+    }
+
+    // Wrong riddle shake
+    function wrongAnswer(boxId, msgId, text) {
+      const box = document.getElementById(boxId);
+      box.classList.remove('shake');
+      void box.offsetWidth;
+      box.classList.add('shake');
+      document.getElementById(msgId).textContent = text;
+    }
+
+    // Tap heart mini-game
+    let taps = 0;
+    function tapCharge(e) {
+      taps++;
+      document.getElementById('chargeBar').style.width = (taps * 10) + '%';
+      document.getElementById('chargeCount').textContent = taps + ' / 10 taps';
+      spawnSparkles(e.clientX || W / 2, e.clientY || H / 2, 10);
+      if (taps >= 10) {
+        setTimeout(() => goToStage(9), 300);
+      }
+    }
+
+    // Hold ring
+    let holdTimer = null, holdProgress = 0;
+    const circumference = 389.56;
+    const circle = document.getElementById('progressCircle');
+    const holdBtn = document.getElementById('holdBtn');
+    const holdStatus = document.getElementById('holdStatus');
+
+    function startHold(e) {
+      if (e) e.preventDefault();
+      holdBtn.classList.add('pressing');
+      clearInterval(holdTimer);
+      holdTimer = setInterval(() => {
+        holdProgress += 2.6;
+        circle.style.strokeDashoffset = circumference - (holdProgress / 100) * circumference;
+        if (holdProgress >= 100) {
+          clearInterval(holdTimer);
+          holdBtn.classList.remove('pressing');
+          holdStatus.textContent = "Unlocked with love ❤️";
+          spawnSparkles(W / 2, H / 2, 36);
+          setTimeout(() => goToStage(10), 420);
+        }
+      }, 42);
+    }
+
+    function endHold(e) {
+      if (e) e.preventDefault();
+      if (holdProgress >= 100) return;
+      holdBtn.classList.remove('pressing');
+      clearInterval(holdTimer);
+      holdProgress = 0;
+      circle.style.strokeDashoffset = circumference;
+    }
+
+    // Sealed Promises
+    let openedPromises = 0;
+    function openPromise(btn, msg) {
+      if (btn.dataset.opened) return;
+      btn.dataset.opened = "true";
+      btn.className = "w-full p-3.5 rounded-2xl bg-pink-400/15 border border-amber-200/40 text-xs leading-relaxed text-pink-50 text-left transition";
+      btn.textContent = msg;
+      openedPromises++;
+      spawnSparkles(W / 2, H / 2, 18);
+      if (openedPromises >= 4) {
+        const nextBtn = document.getElementById('toLetterBtn');
+        nextBtn.textContent = "Read My Letter For You 💌";
+        nextBtn.classList.remove('opacity-40', 'pointer-events-none');
+      }
+    }
+
+    // Extra-Long Emotional Typewriter Letter
+    const fullLetter = `My love, Xakku,\n\nOkay, all jokes, fake errors, and riddles aside—I just wanted to stop everything for a minute and write something truly real for you.\n\nLooking back at everything before 2027, the best part of every single memory has been you. You brought warmth into my quietest days, turned random conversations into the highlights of my week, and somehow made loving you feel like the easiest and most natural thing I have ever done.\n\nEven when I tease you, act dramatic, or annoy you on purpose with runaway buttons, behind all of that is a guy who genuinely cherishes your smile, respects your heart, and worries about your happiness more than you know.\n\nAs 2027 begins, I pray this year is gentle on your heart, loud with laughter, and full of every dream you quietly carry inside. I hope you never doubt your worth, never feel alone on heavy days, and always remember how deeply loved you are.\n\nWhatever happens this year—good days, chaotic days, or tired days—you never have to face them alone. I am right here, holding your hand, cheering for you, and falling for you all over again.\n\nThank you for being mine.\nHappy New Year 2027, my love Xakku. Always & forever yours. ❤️`;
+
+    let typeIdx = 0, typeStarted = false;
+    function startTypewriter() {
+      if (typeStarted) return;
+      typeStarted = true;
+      const el = document.getElementById('letterText');
+      const box = document.getElementById('letterBox');
+      el.innerHTML = '';
+
+      function typeChar() {
+        if (typeIdx < fullLetter.length) {
+          const ch = fullLetter[typeIdx] === '\n' ? '<br/>' : fullLetter[typeIdx];
+          el.innerHTML = el.innerHTML.replace('<span class="cursor-blink"></span>', '') + ch + '<span class="cursor-blink"></span>';
+          box.scrollTop = box.scrollHeight;
+          typeIdx++;
+          setTimeout(typeChar, fullLetter[typeIdx - 1] === '\n' ? 150 : 20);
+        } else {
+          document.getElementById('toFinaleBtn').classList.remove('opacity-40', 'pointer-events-none');
+        }
+      }
+      typeChar();
+    }
+
+    function resetAll() {
+      taps = 0;
+      document.getElementById('chargeBar').style.width = '0%';
+      document.getElementById('chargeCount').textContent = '0 / 10 taps';
+      holdProgress = 0;
+      circle.style.strokeDashoffset = circumference;
+      holdStatus.textContent = "Press and hold for 2 seconds to unlock my real feelings...";
+      goToStage(1);
+    }
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.tagName !== 'BUTTON') spawnSparkles(e.clientX, e.clientY, 12);
+    });
+
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, stars = [], particles = [], meteors = [], autoFireworks = false;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      stars = Array.from({ length: 95 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.3,
+        a: Math.random() * Math.PI * 2,
+        s: Math.random() * 0.02 + 0.008
+      }));
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function spawnSparkles(x, y, count) {
+      const palette = ['#ff5d8f', '#ffb3c1', '#ffd166', '#fff0f3', '#ff85a1'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4.8 + 1.4;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: Math.random() * 0.018 + 0.01,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          size: Math.random() * 3 + 1.2
+        });
+      }
+    }
+
+    function launchFirework() {
+      spawnSparkles(
+        Math.random() * W * 0.65 + W * 0.18,
+        Math.random() * H * 0.38 + H * 0.14,
+        48
+      );
+    }
+
+    function makeWish() {
+      meteors.push({ x: W * 0.85, y: H * 0.08, vx: -9, vy: 5.2, life: 1 });
+      launchFirework();
+      const toast = document.getElementById('wishToast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    setInterval(() => { if (autoFireworks) launchFirework(); }, 1050);
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      stars.forEach(st => {
+        st.a += st.s;
+        ctx.fillStyle = `rgba(255, 228, 232, ${0.22 + Math.sin(st.a) * 0.3})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      meteors = meteors.filter(m => m.life > 0);
+      meteors.forEach(m => {
+        m.x += m.vx;
+        m.y += m.vy;
+        m.life -= 0.018;
+        const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 8, m.y - m.vy * 8);
+        grad.addColorStop(0, `rgba(255, 224, 150, ${m.life})`);
+        grad.addColorStop(1, 'rgba(255, 93, 143, 0)');
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(m.x - m.vx * 8, m.y - m.vy * 8);
+        ctx.stroke();
+      });
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.048;
+        p.life -= p.decay;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
